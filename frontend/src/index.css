@@ -1,0 +1,151 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  color-scheme: dark;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body,
+#root {
+  height: 100%;
+}
+
+body {
+  margin: 0;
+  font-family: "Inter", sans-serif;
+  background-color: #070b14;
+  background-image:
+    radial-gradient(circle at 15% 10%, rgba(155, 92, 255, 0.16), transparent 35%),
+    radial-gradient(circle at 85% 0%, rgba(63, 182, 255, 0.16), transparent 35%),
+    radial-gradient(circle at 50% 100%, rgba(124, 58, 237, 0.10), transparent 50%);
+  background-attachment: fixed;
+  color: #e6ebf5;
+  -webkit-font-smoothing: antialiased;
+}
+
+h1, h2, h3, h4, h5, h6 {
+  font-family: "Space Grotesk", sans-serif;
+}
+
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  background: rgba(155, 92, 255, 0.35);
+  border-radius: 10px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(155, 92, 255, 0.6);
+}
+
+/* ---------- Reusable component classes ---------- */
+
+.glass {
+  background: rgba(18, 24, 40, 0.55);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 1px solid rgba(255, 255, 255, 0.06);
+}
+
+.glass-strong {
+  background: rgba(14, 18, 32, 0.75);
+  backdrop-filter: blur(22px);
+  -webkit-backdrop-filter: blur(22px);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.card {
+  @apply glass rounded-2xl border border-white/5 shadow-card transition-all duration-300;
+}
+
+.card-hover {
+  @apply hover:-translate-y-1 hover:shadow-glow hover:border-electric-500/30;
+}
+
+.gradient-text {
+  background: linear-gradient(90deg, #5ee3ff, #b07bff, #5ee3ff);
+  background-size: 200% auto;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  animation: gradientShift 6s ease infinite;
+}
+
+.btn-primary {
+  @apply inline-flex items-center justify-center gap-2 rounded-xl px-6 py-3 font-semibold text-navy-950 transition-all duration-300;
+  background: linear-gradient(90deg, #5ee3ff, #9b5cff);
+  box-shadow: 0 4px 20px rgba(63, 182, 255, 0.25);
+}
+.btn-primary:hover {
+  box-shadow: 0 6px 30px rgba(155, 92, 255, 0.45);
+  transform: translateY(-2px);
+}
+
+.btn-secondary {
+  @apply inline-flex items-center justify-center gap-2 rounded-xl border border-white/10 bg-white/5 px-6 py-3 font-semibold text-slate-200 transition-all duration-300 hover:bg-white/10 hover:border-electric-400/30;
+}
+
+.btn-ghost {
+  @apply inline-flex items-center justify-center gap-2 rounded-lg px-4 py-2 text-sm font-medium text-slate-300 transition-colors hover:text-white hover:bg-white/5;
+}
+
+/* Pulsing live recording dot */
+.live-dot {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: #f87171;
+  animation: pulseGlow 1.8s infinite;
+}
+
+/* Shimmer progress bar */
+.shimmer-bar {
+  position: relative;
+  overflow: hidden;
+  background: linear-gradient(
+    90deg,
+    rgba(255, 255, 255, 0.05) 0%,
+    rgba(255, 255, 255, 0.18) 50%,
+    rgba(255, 255, 255, 0.05) 100%
+  );
+  background-size: 400px 100%;
+  animation: shimmer 1.6s infinite linear;
+}
+
+/* Page transition wrapper */
+.page-transition {
+  animation: fadeIn 0.45s ease-out forwards;
+}
+
+/* Floating icon */
+.float-icon {
+  animation: float 4s ease-in-out infinite;
+}
+
+/* Status colors */
+.status-good { color: #34d399; }
+.status-warn { color: #fbbf24; }
+.status-bad { color: #f87171; }
+
+.bg-status-good { background-color: #34d399; }
+.bg-status-warn { background-color: #fbbf24; }
+.bg-status-bad { background-color: #f87171; }
+
+/* Spinner */
+.spinner-ring {
+  border: 3px solid rgba(255, 255, 255, 0.08);
+  border-top-color: #5ee3ff;
+  border-right-color: #9b5cff;
+  border-radius: 50%;
+  animation: spinSlow 1s linear infinite;
+}
